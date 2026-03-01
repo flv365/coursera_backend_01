@@ -1,0 +1,68 @@
+### Home
+GET http://localhost:5281/ 
+
+### Login page (GET)
+GET http://localhost:5281/login
+
+### Login attempt - valid
+POST http://localhost:5281/login
+Content-Type: application/x-www-form-urlencoded
+
+email=admin@example.com&password=adminpass
+
+### Login attempt - invalid email format
+POST http://localhost:5281/login
+Content-Type: application/x-www-form-urlencoded
+
+email=not-an-email&password=foo
+
+### Login attempt - wrong password
+POST http://localhost:5281/login
+Content-Type: application/x-www-form-urlencoded
+
+email=admin@example.com&password=wrongpass
+
+### Logout
+GET http://localhost:5281/logout
+
+### Register page (GET)
+GET http://localhost:5281/register
+
+### Register attempt - valid
+POST http://localhost:5281/register
+Content-Type: application/x-www-form-urlencoded
+
+email=newuser@example.com&password=newpass
+
+### Register attempt - invalid email
+POST http://localhost:5281/register
+Content-Type: application/x-www-form-urlencoded
+
+email=bad-email&password=pass
+
+### Register attempt - overly long email (trigger safe db validation)
+POST http://localhost:5281/register
+Content-Type: application/x-www-form-urlencoded
+
+email=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com&password=pass
+
+### Register attempt - overly long email (trigger safe db validation)
+POST http://localhost:5281/register
+Content-Type: application/x-www-form-urlencoded
+
+email=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com&password=pass
+
+### XSS attempt on login
+POST http://localhost:5281/login
+Content-Type: application/x-www-form-urlencoded
+
+email=<script>alert(1)</script>@example.com&password=foo
+
+### XSS attempt on registration
+POST http://localhost:5281/register
+Content-Type: application/x-www-form-urlencoded
+
+email=<script>alert(1)</script>@example.com&password=pass
+
+### Check security log
+GET http://localhost:5281/securitylog
